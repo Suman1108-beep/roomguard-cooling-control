@@ -1,0 +1,232 @@
+{
+  "final_test_exported": false,
+  "horizon_bins": 36,
+  "history_bins": 24,
+  "observation_semantics": "Features end at last completed bin; next bin is target 1",
+  "source_doi": "10.6084/m9.figshare.16920118.v6",
+  "studies": {
+    "07": {
+      "sha256": "087c697b75238f94e008351239f58384fa936abfb70a647a0ddac15c380f501b",
+      "splits": {
+        "train": [
+          [
+            "2019-10-07",
+            "2019-11-18"
+          ]
+        ],
+        "validation": [
+          [
+            "2019-11-18",
+            "2019-11-25"
+          ]
+        ],
+        "calibration": [
+          [
+            "2019-11-25",
+            "2019-12-02"
+          ]
+        ],
+        "development": [
+          [
+            "2019-12-02",
+            "2019-12-16"
+          ],
+          [
+            "2020-01-27",
+            "2020-02-24"
+          ]
+        ],
+        "vacant_period_diagnostic": [
+          [
+            "2019-12-16",
+            "2020-01-27"
+          ]
+        ],
+        "sealed_test": [
+          [
+            "2020-02-24",
+            "2020-03-23"
+          ]
+        ]
+      },
+      "rooms": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "duplicate_rows_marked_unknown": 0,
+      "aggregation": "original five-minute samples",
+      "missing_bins_pretest": 0,
+      "partitions": {
+        "train": {
+          "rows": 192592,
+          "positive_fraction_next_bin": 0.13649579882621765,
+          "rooms": 16
+        },
+        "validation": {
+          "rows": 31312,
+          "positive_fraction_next_bin": 0.15304036438465118,
+          "rooms": 16
+        },
+        "calibration": {
+          "rows": 31312,
+          "positive_fraction_next_bin": 0.1555953025817871,
+          "rooms": 16
+        },
+        "development": {
+          "rows": 191648,
+          "positive_fraction_next_bin": 0.128887340426445,
+          "rooms": 16
+        },
+        "vacant_period_diagnostic": {
+          "rows": 192592,
+          "positive_fraction_next_bin": 0.0,
+          "rooms": 16
+        }
+      }
+    },
+    "10": {
+      "sha256": "b1a05981aa0325b263eac1a18e1668196639e5a9621962f37f0b54b9b2d26ad3",
+      "splits": {
+        "train": [
+          [
+            "2016-05-13 00:00:00",
+            "2016-11-11 00:00:00"
+          ]
+        ],
+        "validation": [
+          [
+            "2016-11-11 00:00:00",
+            "2016-12-18 00:00:00"
+          ]
+        ],
+        "calibration": [
+          [
+            "2016-12-18 00:00:00",
+            "2017-01-23 00:00:00"
+          ]
+        ],
+        "development": [
+          [
+            "2017-01-23 00:00:00",
+            "2017-03-01 00:00:00"
+          ]
+        ],
+        "sealed_test": [
+          [
+            "2017-03-01 00:00:00",
+            "2017-05-13 00:00:00"
+          ]
+        ]
+      },
+      "rooms": [
+        1
+      ],
+      "duplicate_rows_marked_unknown": 0,
+      "aggregation": "any presence across five valid one-minute samples",
+      "missing_bins_pretest": 3074,
+      "partitions": {
+        "train": {
+          "rows": 51698,
+          "positive_fraction_next_bin": 0.12986962497234344,
+          "rooms": 1
+        },
+        "validation": {
+          "rows": 10597,
+          "positive_fraction_next_bin": 0.1491931676864624,
+          "rooms": 1
+        },
+        "calibration": {
+          "rows": 10309,
+          "positive_fraction_next_bin": 0.07440100610256195,
+          "rooms": 1
+        },
+        "development": {
+          "rows": 7710,
+          "positive_fraction_next_bin": 0.1766536980867386,
+          "rooms": 1
+        }
+      }
+    },
+    "30": {
+      "sha256": "b19ca6b0ca282b407d94a0d4daacaa6f617b447d98734f716013652a599fd5f0",
+      "splits": {
+        "train": [
+          [
+            "2018-05-07 00:00:00",
+            "2018-06-03 00:00:00"
+          ]
+        ],
+        "validation": [
+          [
+            "2018-06-03 00:00:00",
+            "2018-06-09 00:00:00"
+          ]
+        ],
+        "calibration": [
+          [
+            "2018-06-09 00:00:00",
+            "2018-06-14 00:00:00"
+          ]
+        ],
+        "development": [
+          [
+            "2018-06-14 00:00:00",
+            "2018-06-20 00:00:00"
+          ]
+        ],
+        "sealed_test": [
+          [
+            "2018-06-20 00:00:00",
+            "2018-07-01 00:00:00"
+          ]
+        ]
+      },
+      "rooms": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "duplicate_rows_marked_unknown": 8083,
+      "aggregation": "any presence across five valid one-minute samples",
+      "missing_bins_pretest": 5541,
+      "partitions": {
+        "train": {
+          "rows": 10512,
+          "positive_fraction_next_bin": 0.07248858362436295,
+          "rooms": 5
+        },
+        "validation": {
+          "rows": 1950,
+          "positive_fraction_next_bin": 0.07948718219995499,
+          "rooms": 4
+        },
+        "calibration": {
+          "rows": 1762,
+          "positive_fraction_next_bin": 0.09137343615293503,
+          "rooms": 5
+        },
+        "development": {
+          "rows": 2000,
+          "positive_fraction_next_bin": 0.0625,
+          "rooms": 4
+        }
+      }
+    }
+  }
+}

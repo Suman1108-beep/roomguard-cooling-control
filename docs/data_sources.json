@@ -1,0 +1,111 @@
+{
+  "current_controller": [
+    {
+      "source": "ASHRAE Global Occupant Behavior Database",
+      "version": "v6; studies 07, 10 and 30",
+      "use": "Current occupancy forecasting; five Study 07 rooms replayed in the plant",
+      "url": "https://doi.org/10.6084/m9.figshare.16920118.v6",
+      "licence_record": "CC BY 4.0 in versioned Figshare metadata; website states ODbL 1.0. Discrepancy unresolved.",
+      "verification": "Source hashes and chronological partitions recorded; binary presence, not measured person counts or individual comfort votes."
+    },
+    {
+      "source": "ROBOD: Room-level Occupancy and Building Operation Dataset",
+      "version": "v7; five room series",
+      "use": "External forecast evaluation; no training or calibration on ROBOD",
+      "url": "https://doi.org/10.6084/m9.figshare.19234530.v7",
+      "licence_record": "CC BY 4.0 in versioned Figshare metadata",
+      "verification": "Missing intervals remain unknown; final 20% of each room calendar extent withheld."
+    },
+    {
+      "source": "EnergyPlus engine and 5ZoneAirCooled example",
+      "version": "26.2.0; build 4bd7a1f26f",
+      "use": "Independent simulated building and HVAC plant, relocated to Melbourne",
+      "url": "https://github.com/NatLabRockies/EnergyPlus/releases/tag/v26.2.0",
+      "licence_record": "EnergyPlus bundled BSD-style licence with additional naming clause; third-party notices apply",
+      "verification": "A model, not a measured building dataset; assumed design counts [11,5,11,5,20]."
+    },
+    {
+      "source": "Melbourne IWEC weather",
+      "use": "Typical meteorological year and design days for current controller; not actual 2020 weather",
+      "version": "AUS_VIC.Melbourne.948660_IWEC.zip; EPW SHA-256 4329aef9b48dd7da2ba6f93b5882c73368d7f29022ec72f953495b95f2c221cf.",
+      "url": "https://energyplus-weather.s3.amazonaws.com/southwest_pacific_wmo_region_5/AUS/AUS_VIC.Melbourne.948660_IWEC/AUS_VIC.Melbourne.948660_IWEC.zip",
+      "licence_record": "Archive includes ASHRAE_Copyright_and_IWEC_License.txt, with single-machine use and redistribution restrictions. Weather is not bundled here.",
+      "licence_url": "https://energyplus.net/weather",
+      "verification": "Local licence text inspected. Additional weather-year requirement remains unmet."
+    }
+  ],
+  "earlier_or_planned": [
+    {
+      "source": "BOPTEST Chicago office and Denver BESTEST air",
+      "use": "Original paper: simulated plant, weather, setpoints and occupancy schedules; no team-measured occupancy.",
+      "version": "Release v0.9.0; multizone_office_simple_air and bestest_air; model checksums in linux_original/setup_emulators.py.",
+      "url": "https://github.com/ibpsa/project1-boptest/tree/v0.9.0",
+      "licence_record": "Revised BSD 3-clause with an additional improvements paragraph. Retain model and bundled third-party notices.",
+      "licence_url": "https://github.com/ibpsa/project1-boptest/blob/v0.9.0/license.md",
+      "verification": "Version and model hashes pinned. Embedded weather/schedule files are identified through the FMU, not asserted to be an additional weather year."
+    },
+    {
+      "source": "Synthetic reduced-order building generator",
+      "use": "Original paper: source training/calibration; generated data, not observed rooms.",
+      "version": "Frozen transfer_study.py, risk_study.py, representation_source.py and protocols in the verified archive.",
+      "url": "inputs/verified_experiments.zip",
+      "licence_record": "Team original code: MIT. This does not relicense external models or datasets.",
+      "licence_url": "LICENSE",
+      "verification": "Generator and checkpoint files are in the audited archive. Calibration claims apply to that generator."
+    },
+    {
+      "source": "Berkeley Lab HIL4DF / FLEXLAB",
+      "use": "Original paper: separate historical measured paired-cell comparison; not RoomGuard hardware.",
+      "version": "Commit 6fb3b30543ad7e1ffea8a4b131d88c7c752d32d2; HIL2021_x1a.csv and HIL2021_x1b.csv; Git blob checks in get_flex.py.",
+      "url": "https://github.com/LBNL-ETA/HIL4DF/tree/6fb3b30543ad7e1ffea8a4b131d88c7c752d32d2",
+      "licence_record": "Repository License.txt: BSD-style redistribution conditions plus improvements clause. No separate data-only grant was established in this check.",
+      "licence_url": "https://github.com/LBNL-ETA/HIL4DF/blob/6fb3b30543ad7e1ffea8a4b131d88c7c752d32d2/License.txt",
+      "verification": "Only common measured minutes are paired. Electricity is estimated from thermal power/COP; it is not directly metered HVAC electricity in this analysis."
+    },
+    {
+      "source": "KIT experimental-building data",
+      "use": "Earlier forecasting/transfer pilot; separate from the main BOPTEST evaluation.",
+      "version": "Release v1 identified in earlier project README; record 21157950. Exp1_tot.csv, Exp2_tot.csv and Metadata.json have publisher MD5 checks.",
+      "url": "https://doi.org/10.5281/zenodo.21157950",
+      "licence_record": "Licence not reverified in this demonstration; recover the record-specific licence before redistributing data.",
+      "licence_url": "https://zenodo.org/records/21157950",
+      "verification": "Historical script and local input files available. Buildings were unoccupied. Do not present these data as occupant validation."
+    },
+    {
+      "source": "RIoT building telemetry",
+      "use": "Earlier student-provided temperature-forecast work; not input to the main paired BOPTEST experiment.",
+      "version": "Source manuscript cites Petrescu and Rellermeyer, DOI 10.25835/gqhuoyjd. Exact downloaded revision not recovered in this demo.",
+      "url": "https://doi.org/10.25835/gqhuoyjd",
+      "licence_record": "Pending verification from the team\u2019s original download record.",
+      "licence_url": "https://doi.org/10.25835/gqhuoyjd",
+      "verification": "Earlier manuscript describes a five-site evaluation. Its raw-data/version/licence provenance needs team confirmation."
+    },
+    {
+      "source": "KETI room sensor data",
+      "use": "Earlier external temperature-forecast check; not input to the main paired BOPTEST experiment.",
+      "version": "Source manuscript cites Hong, Gu and Whitehouse, AISTATS 2017. Exact download URL/version not recovered.",
+      "url": "",
+      "licence_record": "Pending verification from the original dataset download.",
+      "licence_url": "",
+      "verification": "Do not count 50 rooms from one building as 50 independent buildings. Historical results were not rerun for this demonstration."
+    },
+    {
+      "source": "CU-BEMS and earlier ASHRAE-related material",
+      "use": "Earlier project documents; actual use in any separate training run must be confirmed. Neither is used in this demonstration.",
+      "version": "CU-BEMS source manuscript DOI 10.1038/s41597-020-00582-3. Earlier \u201cASHRAE\u201d references are insufficient to identify a competition dataset/version.",
+      "url": "https://doi.org/10.1038/s41597-020-00582-3",
+      "licence_record": "Not verified for the earlier files in this demonstration.",
+      "licence_url": "",
+      "verification": "Do not confuse earlier ASHRAE-related material with the versioned Global Occupant Behavior Database used in the new pilot."
+    },
+    {
+      "source": "Room 215 / VI/106 field data",
+      "use": "Planned CPVS hardware and dataset.",
+      "version": "No team-collected measurements in the audited experiment package.",
+      "url": "",
+      "licence_record": "No dataset licence yet; collection, consent/access and release terms remain to be agreed.",
+      "licence_url": "",
+      "verification": "No physical installation or controller deployment is established by these simulations."
+    }
+  ]
+}

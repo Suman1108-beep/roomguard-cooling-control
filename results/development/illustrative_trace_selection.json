@@ -1,0 +1,7 @@
+{
+  "date": "2020-01-30",
+  "room": 1,
+  "rule": "Earliest intervention weekday and lowest room ID with at least 60 occupied minutes in 14:00-18:00; no outcome-based selection",
+  "scope": "Illustration only; main aggregate comparison uses every date",
+  "shading": "Green: recorded room presence. Amber: event window. Grey band: experimental temperature band."
+}

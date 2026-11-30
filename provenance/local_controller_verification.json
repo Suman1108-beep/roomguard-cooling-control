@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "mode": "controller",
+  "runs": 4,
+  "intervention_days": 1,
+  "recovery_days": 2,
+  "gpu_used": false,
+  "physical_board_used": false,
+  "final_test_used": false,
+  "scope": "New one-day demonstration; not the eight-event research comparison",
+  "seconds": 17.480176375000156
+}

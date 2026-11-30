@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "release_files_checked": 147,
+  "recovery_cases": 13,
+  "event_day_rows": 104,
+  "primary_comparison_passes": [
+    "visit_budget_b0.25_w6"
+  ],
+  "scope": "Released-file integrity, aggregate accounting and unit tests; no new building simulation or raw-trace audit",
+  "seconds": 0.440920166001888
+}

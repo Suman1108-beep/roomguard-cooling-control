@@ -1,0 +1,17 @@
+{
+  "primary_status": "completed",
+  "primary_cases": 32,
+  "ablation_cases": 6,
+  "failed_cases": [],
+  "paired_presence_identical": true,
+  "energy_window_sum_verified": true,
+  "forecast_lookup_complete_in_predictive_decisions": true,
+  "raw_trace_readback_verified": true,
+  "final_test_used": false,
+  "summary_energy_cost_and_exposure_recomputed": true,
+  "analysis_source_sha256": "0be2f28a72d0ae8d4eca1e2a05c3347c41abae1d42d04e5c9223aa179a9f0549",
+  "independent_weather_years": 0,
+  "typical_weather_years": 1,
+  "evaluation_plants": 1,
+  "claim_scope": "Development comparison, not SOTA, field validation or a statistical safety guarantee"
+}

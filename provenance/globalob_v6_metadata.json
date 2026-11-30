@@ -1,0 +1,623 @@
+{
+  "url_public_html": "https://figshare.com/articles/dataset/ASHRAE_Global_Occupant_Behavior_Database/16920118/6",
+  "files": [
+    {
+      "id": 34066322,
+      "name": "ASHRAE Global Occupant Behavior Database.zip",
+      "size": 575425455,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/34066322",
+      "supplied_md5": "d234915b429db362ef7a4d4346ddea28",
+      "computed_md5": "d234915b429db362ef7a4d4346ddea28",
+      "mimetype": "application/zip"
+    },
+    {
+      "id": 34066430,
+      "name": "Raw Datasets.zip",
+      "size": 964538137,
+      "is_link_only": false,
+      "download_url": "https://ndownloader.figshare.com/files/34066430",
+      "supplied_md5": "da5078be5375bfc9dae07551e7d62533",
+      "computed_md5": "da5078be5375bfc9dae07551e7d62533",
+      "mimetype": "application/zip"
+    }
+  ],
+  "folder_structure": {},
+  "authors": [
+    {
+      "id": 10961286,
+      "full_name": "Bing Dong",
+      "first_name": "Bing",
+      "last_name": "Dong",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11495020,
+      "full_name": "Yapan Liu",
+      "first_name": "Yapan",
+      "last_name": "Liu",
+      "is_active": true,
+      "url_name": "Yapan_Liu",
+      "orcid_id": ""
+    },
+    {
+      "id": 11769129,
+      "full_name": "Wei Mu",
+      "first_name": "Wei",
+      "last_name": "Mu",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11769131,
+      "full_name": "Zixin Jiang",
+      "first_name": "Zixin",
+      "last_name": "Jiang",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11769134,
+      "full_name": "Pratik Pandey",
+      "first_name": "Pratik",
+      "last_name": "Pandey",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11769139,
+      "full_name": "Tianzhen Hong",
+      "first_name": "Tianzhen",
+      "last_name": "Hong",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 6214409,
+      "full_name": "Bjarne W. Olesen",
+      "first_name": "Bjarne W.",
+      "last_name": "Olesen",
+      "is_active": true,
+      "url_name": "Bjarne_W_Olesen",
+      "orcid_id": ""
+    },
+    {
+      "id": 11769140,
+      "full_name": "Thomas Lawrence",
+      "first_name": "Thomas",
+      "last_name": "Lawrence",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 10961293,
+      "full_name": "Zheng O\u2019Neill",
+      "first_name": "Zheng",
+      "last_name": "O\u2019Neill",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773286,
+      "full_name": "Clinton Andrews",
+      "first_name": "Clinton",
+      "last_name": "Andrews",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773287,
+      "full_name": "Elie Azar",
+      "first_name": "Elie",
+      "last_name": "Azar",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773289,
+      "full_name": "Karol Bandurski",
+      "first_name": "Karol",
+      "last_name": "Bandurski",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773292,
+      "full_name": "Ronita Bardhan",
+      "first_name": "Ronita",
+      "last_name": "Bardhan",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773294,
+      "full_name": "Mateus Bavaresco",
+      "first_name": "Mateus",
+      "last_name": "Bavaresco",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 7381038,
+      "full_name": "Christiane Berger",
+      "first_name": "Christiane",
+      "last_name": "Berger",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 10787774,
+      "full_name": "Jane Burry",
+      "first_name": "Jane",
+      "last_name": "Burry",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773298,
+      "full_name": "Salvatore Carlucci",
+      "first_name": "Salvatore",
+      "last_name": "Carlucci",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773299,
+      "full_name": "Karin Chvatal",
+      "first_name": "Karin",
+      "last_name": "Chvatal",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773301,
+      "full_name": "Marilena De Simone",
+      "first_name": "Marilena",
+      "last_name": "De Simone",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773304,
+      "full_name": "Silvia Erba",
+      "first_name": "Silvia",
+      "last_name": "Erba",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773307,
+      "full_name": "Nan Gao",
+      "first_name": "Nan",
+      "last_name": "Gao",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773309,
+      "full_name": "Lindsay T. Graham",
+      "first_name": "Lindsay T.",
+      "last_name": "Graham",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773310,
+      "full_name": "Camila Grassi",
+      "first_name": "Camila",
+      "last_name": "Grassi",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773314,
+      "full_name": "Rishee Jain",
+      "first_name": "Rishee",
+      "last_name": "Jain",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773316,
+      "full_name": "Sanjay Kumar Jangra",
+      "first_name": "Sanjay Kumar",
+      "last_name": "Jangra",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 7324779,
+      "full_name": "Mikkel Baun Kj\u00e6rgaard",
+      "first_name": "Mikkel Baun",
+      "last_name": "Kj\u00e6rgaard",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773321,
+      "full_name": "Sepideh Korsavi",
+      "first_name": "Sepideh",
+      "last_name": "Korsavi",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773322,
+      "full_name": "Jared Langevin",
+      "first_name": "Jared",
+      "last_name": "Langevin",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773324,
+      "full_name": "Zhengrong Li",
+      "first_name": "Zhengrong",
+      "last_name": "Li",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773328,
+      "full_name": "Aleksandra Lipczynska",
+      "first_name": "Aleksandra",
+      "last_name": "Lipczynska",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 6617818,
+      "full_name": "Ardeshir Mahdavi",
+      "first_name": "Ardeshir",
+      "last_name": "Mahdavi",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773331,
+      "full_name": "Jeetika Malik",
+      "first_name": "Jeetika",
+      "last_name": "Malik",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 10787783,
+      "full_name": "Max Marschall",
+      "first_name": "Max",
+      "last_name": "Marschall",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773336,
+      "full_name": "Zoltan Nagy",
+      "first_name": "Zoltan",
+      "last_name": "Nagy",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773337,
+      "full_name": "Leticia Neves",
+      "first_name": "Leticia",
+      "last_name": "Neves",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 828820,
+      "full_name": "William O'Brien",
+      "first_name": "William",
+      "last_name": "O'Brien",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773384,
+      "full_name": "Song Pan",
+      "first_name": "Song",
+      "last_name": "Pan",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773387,
+      "full_name": "June Young Park",
+      "first_name": "June Young",
+      "last_name": "Park",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773390,
+      "full_name": "Ilaria Pigliautile",
+      "first_name": "Ilaria",
+      "last_name": "Pigliautile",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773393,
+      "full_name": "Cristina Piselli",
+      "first_name": "Cristina",
+      "last_name": "Piselli",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773397,
+      "full_name": "Anna Laura Pisello",
+      "first_name": "Anna Laura",
+      "last_name": "Pisello",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773400,
+      "full_name": "Hamed Nabizadeh Rafsanjani",
+      "first_name": "Hamed Nabizadeh",
+      "last_name": "Rafsanjani",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 5528081,
+      "full_name": "Ricardo Forgiarini Rupp",
+      "first_name": "Ricardo Forgiarini",
+      "last_name": "Rupp",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 10787785,
+      "full_name": "Flora Salim",
+      "first_name": "Flora",
+      "last_name": "Salim",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773411,
+      "full_name": "Stefano Schiavon",
+      "first_name": "Stefano",
+      "last_name": "Schiavon",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 7324616,
+      "full_name": "Jens Schwee",
+      "first_name": "Jens",
+      "last_name": "Schwee",
+      "is_active": true,
+      "url_name": "Jens_Schwee",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773414,
+      "full_name": "Andrew Sonta",
+      "first_name": "Andrew",
+      "last_name": "Sonta",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773415,
+      "full_name": "Marianne Touchie",
+      "first_name": "Marianne",
+      "last_name": "Touchie",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773420,
+      "full_name": "Andreas Wagner",
+      "first_name": "Andreas",
+      "last_name": "Wagner",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773423,
+      "full_name": "Sinead Walsh",
+      "first_name": "Sinead",
+      "last_name": "Walsh",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773424,
+      "full_name": "Zhe Wang",
+      "first_name": "Zhe",
+      "last_name": "Wang",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773430,
+      "full_name": "David M. Webber",
+      "first_name": "David M.",
+      "last_name": "Webber",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773433,
+      "full_name": "Da Yan",
+      "first_name": "Da",
+      "last_name": "Yan",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773436,
+      "full_name": "Paolo Zangheri",
+      "first_name": "Paolo",
+      "last_name": "Zangheri",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773439,
+      "full_name": "Jingsi Zhang",
+      "first_name": "Jingsi",
+      "last_name": "Zhang",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773441,
+      "full_name": "Xin Zhou",
+      "first_name": "Xin",
+      "last_name": "Zhou",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    },
+    {
+      "id": 11773443,
+      "full_name": "Xiang Zhou",
+      "first_name": "Xiang",
+      "last_name": "Zhou",
+      "is_active": false,
+      "url_name": "_",
+      "orcid_id": ""
+    }
+  ],
+  "custom_fields": [],
+  "figshare_url": "https://figshare.com/articles/dataset/ASHRAE_Global_Occupant_Behavior_Database/16920118",
+  "download_disabled": false,
+  "description": "<div>Datasets from ASHRAE Global Occupant Behavior Database</div><div>https://ashraeobdatabase.com/#/<br></div>",
+  "funding": "ASHRAE Research Project 1817-RP",
+  "funding_list": [
+    {
+      "id": 21393242,
+      "title": "ASHRAE Research Project 1817-RP",
+      "grant_code": "",
+      "funder_name": null,
+      "is_user_defined": 1
+    }
+  ],
+  "version": 6,
+  "status": "public",
+  "size": 1539963592,
+  "created_date": "2022-05-11T03:20:26Z",
+  "modified_date": "2022-05-11T03:20:38Z",
+  "is_public": true,
+  "is_confidential": false,
+  "is_metadata_record": false,
+  "confidential_reason": "",
+  "metadata_reason": "",
+  "license": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "tags": [
+    "building occupant behavior",
+    "database",
+    "ashrae",
+    "global occupant behavior",
+    "Building Science and Techniques"
+  ],
+  "keywords": [
+    "building occupant behavior",
+    "database",
+    "ashrae",
+    "global occupant behavior",
+    "Building Science and Techniques"
+  ],
+  "categories": [
+    {
+      "id": 24952,
+      "title": "Building science, technologies and systems",
+      "parent_id": 24934,
+      "path": "/24895/24934/24952",
+      "source_id": "330206",
+      "taxonomy_id": 100
+    }
+  ],
+  "references": [],
+  "has_linked_file": false,
+  "citation": "Dong, Bing; Liu, Yapan; Mu, Wei; Jiang, Zixin; Pandey, Pratik; Hong, Tianzhen; et al. (2021). A Global Building Occupant Behavior Database. figshare. Dataset. https://doi.org/10.6084/m9.figshare.16920118.v6",
+  "related_materials": [],
+  "is_embargoed": false,
+  "embargo_date": null,
+  "embargo_type": "file",
+  "embargo_title": "",
+  "embargo_reason": "",
+  "embargo_options": [],
+  "id": 16920118,
+  "title": "A Global Building Occupant Behavior Database",
+  "doi": "10.6084/m9.figshare.16920118.v6",
+  "handle": "",
+  "url": "https://api.figshare.com/v2/articles/16920118",
+  "published_date": "2022-05-11T03:20:26Z",
+  "thumb": "",
+  "defined_type": 3,
+  "defined_type_name": "dataset",
+  "group_id": null,
+  "url_private_api": "https://api.figshare.com/v2/account/articles/16920118",
+  "url_public_api": "https://api.figshare.com/v2/articles/16920118",
+  "url_private_html": "https://figshare.com/account/articles/16920118",
+  "timeline": {
+    "posted": "2022-05-11T03:20:26",
+    "firstOnline": "2021-11-03"
+  },
+  "resource_title": null,
+  "resource_doi": null
+}

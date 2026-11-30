@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "mode": "rtl",
+  "rtl": {
+    "status": "passed",
+    "controller_trace_frames": 1119,
+    "randomized_selector_frames": 10000,
+    "selector_vectors": 11119,
+    "trained_model_mac_vectors": 4608,
+    "randomized_mac_vectors": 2000,
+    "archived_boptest_mac_vectors": 0,
+    "mac_vectors": 6608,
+    "integrated_watchdog_cycles": 500,
+    "formal_selector": "all-input combinational admission, selected-code consistency, and existence of a command iff an eligible candidate exists proven by SAT; maximum-benefit and tie behaviour checked by reference vectors",
+    "synthesis": "generic Yosys logic synthesis without ABC mapping; no selected FPGA or timing closure",
+    "measured_board_power": false,
+    "physical_HIL": false,
+    "entire_MPC_in_FPGA": false,
+    "fixed_MAC_in_closed_loop": false
+  },
+  "transport": {
+    "status": "passed",
+    "packet_scenarios": 10,
+    "timeout_cases": 2,
+    "coverage": [
+      "CRC corruption",
+      "replay",
+      "future timestamp",
+      "stale timestamp",
+      "bad magic",
+      "unsupported action",
+      "unhealthy telemetry",
+      "recovery",
+      "valid selection",
+      "independent-clock timeout",
+      "truncated packet timeout"
+    ],
+    "board_specific_io": "not implemented; byte stream needs board UART/SPI bridge",
+    "hardware_tested": false
+  },
+  "physical_board_used": false,
+  "rtl_drives_new_controller": false,
+  "seconds": 6.2405821249994915
+}

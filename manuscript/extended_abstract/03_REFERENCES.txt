@@ -1,0 +1,11 @@
+[1] Majumdar, A., Setter, J. L., Dobbs, J. R., Hencey, B. M., and Albonesi, D. H. (2014). Energy-comfort optimization using discomfort history and probabilistic occupancy prediction. International Green Computing Conference, pp. 1-10. https://doi.org/10.1109/IGCC.2014.7039173
+
+[2] Shi, J., and Jones, C. N. (2026). User-specified Kelvin-hour budgets within model predictive control for energy-efficient buildings: Simulation and field demonstration. arXiv preprint, arXiv:2609.06698v1. https://doi.org/10.48550/arXiv.2609.06698
+
+[3] Rousseau, J., Cai, H., Heer, P., Orehounig, K., and Hug, G. (2025). Uncertainty-Aware Flexibility of Buildings: From Quantification to Provision. arXiv:2510.00858v1, author manuscript marked as accepted in IEEE Transactions on Smart Grid. https://doi.org/10.48550/arXiv.2510.00858
+
+[4] Dong, B., et al. (2022). A Global Building Occupant Behavior Database. Scientific Data, 9, 369. https://doi.org/10.1038/s41597-022-01475-3
+
+[5] Dong, B., et al. A Global Building Occupant Behavior Database. Figshare dataset, version 6 (released 11 May 2022). https://doi.org/10.6084/m9.figshare.16920118.v6
+
+[6] Liu, Y., et al. (2023). ASHRAE URP-1883: Development and Analysis of the ASHRAE Global Occupant Behavior Database. Science and Technology for the Built Environment, 29, 749-781. https://doi.org/10.1080/23744731.2023.2235971

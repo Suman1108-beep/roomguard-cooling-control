@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "cases": 13,
+  "failed": [],
+  "raw_energy_cost_exposure_recomputed": true,
+  "actuator_readback_verified": true,
+  "paired_presence_warmup_and_clocks_verified": true,
+  "all_five_forecasts_present": true,
+  "daily_energy_decomposition_verified": true,
+  "final_test_used": false,
+  "source_sha256": "71121f76bacadc2b907a37e1c0f91849578c2a18a324131e257f9d46d86a056c",
+  "reference": "predictive_scenario_b1_w2",
+  "primary_criterion_passes": [
+    "visit_budget_b0.25_w6"
+  ],
+  "illustration": {
+    "date": "2020-02-12",
+    "room": 4,
+    "selection": "Earliest weekday event with at least 60 occupied minutes; lowest qualifying room ID"
+  },
+  "scope": "Same-plant later-period development experiment; eight event dates; no SOTA or statistical safety claim"
+}

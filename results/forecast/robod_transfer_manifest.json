@@ -1,0 +1,239 @@
+{
+  "dataset": "ROBOD v7",
+  "scope": "External development evaluation; not training and not final test",
+  "target_labels_used_for_training_or_calibration": false,
+  "gpu": "NVIDIA H100 PCIe",
+  "models": {
+    "07": {
+      "neural_ensemble": {
+        "15": {
+          "brier": 0.24267363548278809,
+          "log_loss": 2.864032506942749,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.2619078457355499
+        },
+        "30": {
+          "brier": 0.2581055164337158,
+          "log_loss": 3.0413100719451904,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.25787612795829773
+        },
+        "60": {
+          "brier": 0.2836710214614868,
+          "log_loss": 3.199596405029297,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.2451782375574112
+        },
+        "120": {
+          "brier": 0.31626445055007935,
+          "log_loss": 3.3333213329315186,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.24083320796489716
+        },
+        "180": {
+          "brier": 0.3426465392112732,
+          "log_loss": 3.418609142303467,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.24687460064888
+        }
+      },
+      "logistic": {
+        "15": {
+          "brier": 0.24589916855875338,
+          "log_loss": 2.625685902538431,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.2475774381210381
+        },
+        "30": {
+          "brier": 0.2665540293134538,
+          "log_loss": 2.8895483815049,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.23290056348894922
+        },
+        "60": {
+          "brier": 0.2847624813434193,
+          "log_loss": 3.043698753024988,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.2230283707182655
+        },
+        "120": {
+          "brier": 0.2995722262556645,
+          "log_loss": 3.1303158708913337,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.2176725672480202
+        },
+        "180": {
+          "brier": 0.304656982365369,
+          "log_loss": 3.031559671262417,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.2241737885265484
+        }
+      }
+    },
+    "10": {
+      "neural_ensemble": {
+        "15": {
+          "brier": 0.09516434371471405,
+          "log_loss": 0.31321224570274353,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.3471919298171997
+        },
+        "30": {
+          "brier": 0.14118023216724396,
+          "log_loss": 0.48367753624916077,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.29761698842048645
+        },
+        "60": {
+          "brier": 0.18659378588199615,
+          "log_loss": 0.7237581610679626,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.2600823640823364
+        },
+        "120": {
+          "brier": 0.23417878150939941,
+          "log_loss": 1.1146368980407715,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.22361135482788086
+        },
+        "180": {
+          "brier": 0.24452301859855652,
+          "log_loss": 1.3349850177764893,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.21739166975021362
+        }
+      },
+      "logistic": {
+        "15": {
+          "brier": 0.10605675371286236,
+          "log_loss": 0.6275170123531476,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.34996969745623774
+        },
+        "30": {
+          "brier": 0.1390919255049475,
+          "log_loss": 0.8444698749951012,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.30563575551742445
+        },
+        "60": {
+          "brier": 0.18472128370637209,
+          "log_loss": 1.078756465437749,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.2535906651148112
+        },
+        "120": {
+          "brier": 0.24278677423865527,
+          "log_loss": 1.3109952125544257,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.19825504201275132
+        },
+        "180": {
+          "brier": 0.27349607497094053,
+          "log_loss": 1.411105958927759,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.17243038363778004
+        }
+      }
+    },
+    "30": {
+      "neural_ensemble": {
+        "15": {
+          "brier": 0.03157496452331543,
+          "log_loss": 0.1359952837228775,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.4773944616317749
+        },
+        "30": {
+          "brier": 0.05374102666974068,
+          "log_loss": 0.21241015195846558,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.4531290829181671
+        },
+        "60": {
+          "brier": 0.0913146361708641,
+          "log_loss": 0.32167696952819824,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.4377635419368744
+        },
+        "120": {
+          "brier": 0.1398668736219406,
+          "log_loss": 0.43770140409469604,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.3933420479297638
+        },
+        "180": {
+          "brier": 0.22225689888000488,
+          "log_loss": 0.6298510432243347,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.3191513419151306
+        }
+      },
+      "logistic": {
+        "15": {
+          "brier": 0.16537493052216531,
+          "log_loss": 0.8769055231939131,
+          "positive_fraction": 0.4909874498844147,
+          "mean_probability": 0.27997679034585415
+        },
+        "30": {
+          "brier": 0.210102382345241,
+          "log_loss": 1.419901820079648,
+          "positive_fraction": 0.49226871132850647,
+          "mean_probability": 0.23690182166288862
+        },
+        "60": {
+          "brier": 0.23422115208477748,
+          "log_loss": 1.698161590306906,
+          "positive_fraction": 0.49497684836387634,
+          "mean_probability": 0.2249701676953638
+        },
+        "120": {
+          "brier": 0.24308335623386343,
+          "log_loss": 1.7154072446810633,
+          "positive_fraction": 0.4992283284664154,
+          "mean_probability": 0.23736025259374163
+        },
+        "180": {
+          "brier": 0.30136868752984963,
+          "log_loss": 2.127263812007678,
+          "positive_fraction": 0.5016743540763855,
+          "mean_probability": 0.17708333121090894
+        }
+      }
+    }
+  },
+  "persistence": {
+    "15": {
+      "brier": 0.029905879870057106,
+      "log_loss": 0.4129786193370819,
+      "positive_fraction": 0.4909874498844147,
+      "mean_probability": 0.48961883783340454
+    },
+    "30": {
+      "brier": 0.05168738216161728,
+      "log_loss": 0.7137665748596191,
+      "positive_fraction": 0.49226871132850647,
+      "mean_probability": 0.48961883783340454
+    },
+    "60": {
+      "brier": 0.09161042422056198,
+      "log_loss": 1.2650794982910156,
+      "positive_fraction": 0.49497684836387634,
+      "mean_probability": 0.48961883783340454
+    },
+    "120": {
+      "brier": 0.16586554050445557,
+      "log_loss": 2.290491819381714,
+      "positive_fraction": 0.4992283284664154,
+      "mean_probability": 0.48961883783340454
+    },
+    "180": {
+      "brier": 0.24029535055160522,
+      "log_loss": 3.318305253982544,
+      "positive_fraction": 0.5016743540763855,
+      "mean_probability": 0.48961883783340454
+    }
+  },
+  "status": "completed"
+}

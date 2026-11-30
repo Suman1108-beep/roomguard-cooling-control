@@ -1,0 +1,199 @@
+CONTROLLER DESIGN AND RESEARCH PLAN
+Occupancy-aware predictive cooling with verified fixed-point command supervision
+
+1. Research hypothesis
+An action-conditioned predictor coupled to explicit observation/command handling
+can deliver a better useful-benefit/exposure trade-off than short-pulse control
+under imperfect telemetry. The hypothesis may be rejected. FPGA implementation
+alone does not establish algorithmic novelty or practical superiority.
+
+The specific hardware question is whether conservative quantization and verified
+command admission preserve the intended decisions and predictable fallback under
+communication faults, with an acceptable implementation cost. HVAC timescales
+do not themselves justify a fast FPGA; a software/MCU comparison is necessary.
+
+2. Architecture and implementation boundary
+
+Building emulator -> virtual sensors -> causal state/occupancy estimate
+    -> CPU action-conditioned forecast and candidate generation
+    -> RG01 command frame -> FPGA frame validation
+    -> integer candidate selector -> independently clocked timeout
+    -> action code -> actuator adapter -> building emulator
+
+Independent evaluator observes plant truth and a separate matched native replay.
+Neither true future occupancy nor the matched native future enters the controller.
+
+The current end-to-end engineering runs use the Python integer reference selector
+and the virtual device path. Captured candidate frames are then replayed through
+RTL and compared exactly. A separate RTL testbench exercises the entire byte-stream
+top and its clocked timeout. This is not a live co-simulation in which Verilog drives
+the thermal plant. The fixed-point MAC is tested separately and is not yet inside
+the closed-loop predictor. This distinction is recorded in the result metadata.
+
+3. ML and model-based control
+The implemented CPU model is a bootstrap ensemble of ridge regressions with
+thermal/action features. It predicts temperature increments and electrical power.
+This is a compact ML baseline, not the previous transformer or a novel neural
+architecture. Physics-guided features include outdoor/zone differences, solar
+load, occupancy, cooling-demand surrogate and previous measured power.
+
+An occupancy table is fitted to development episodes by half-hour bin. Its forecast
+blends that table with the current observed presence; the blend decays over the
+horizon. All fixture occupancy is synthetic. The present protection rule remains
+conservative during nominal occupied hours even when a presence observation is
+negative. No personal identity, preference measurement or field occupancy model
+is claimed.
+
+Control sampling: 5 minutes. Forecast horizon: 60 minutes. Candidate: a 15-minute
+setpoint pulse followed by native control for the recovery portion of the forecast.
+The first move is applied and the controller replans at the next observation.
+All future candidate moves are confined to the common 14:00-18:00 request window.
+The two-zone action registry is:
+  0: native release
+  1: [+0.5, +0.5] K
+  2: [+1.0, +1.0] K
+  3: [+2.0, +2.0] K
+  4: [+1.0, 0] K
+  5: [0, +1.0] K
+  6: [+2.0, 0] K
+  7: [0, +2.0] K
+These codes are part of a versioned registry, not raw relay states. An actual
+multi-zone plant requires an explicit registry and validated setpoint mapping.
+
+For each candidate, the CPU supplies:
+  gain_lower: minimum predicted electrical benefit over the model ensemble,
+              including an explicit terminal heat-debt penalty.
+  exposure_upper: maximum predicted cumulative additional occupied exposure,
+                  including an engineering uncertainty margin.
+  temperature_margin: largest predicted violation of either occupied absolute
+                      temperature bound (upper or lower).
+
+A model-only native shadow trajectory is propagated from the starting observed
+state. Past additional exposure is estimated from measured temperature versus
+that shadow; future additional exposure compares candidate upper exposure with
+a lower native exposure estimate. Absolute temperature protection is evaluated
+separately for both upper and lower bounds, with a 0.1 K engineering tolerance.
+Shadow-model error, noisy observations and uncertain occupancy mean this is not
+a proven bound on actual physical exposure.
+
+The initial engineering version incorrectly charged native absolute excursions
+to the additional-exposure budget and therefore abstained. That result is saved.
+Regression tests now distinguish native excursions, unoccupied excursions and
+estimated added exposure. Independent-emulator validation remains necessary.
+
+4. Integer admission and numeric representation
+Let g_i be candidate gain in Wh, r_i its upper exposure in milli-K h, and m_i its
+signed occupied temperature margin in centi-K. Eligibility requires:
+  healthy AND minimum_wh > 0 AND action_i != 0
+  AND g_i >= minimum_wh AND r_i <= budget_mkh AND m_i <= 0.
+Choose the eligible candidate with largest integer gain; first index breaks ties.
+If none exists, output action zero (release to native).
+
+Packing uses floor(gain_Wh), ceil(max(0, exposure_Kh)*1000) and
+ceil(margin_K*100). Invalid, non-finite or unrepresentable candidates are rejected.
+Defaults are a 1 Wh predicted minimum and a 200 milli-K h estimated exposure
+budget. The 1 Wh value exercises admission in the engineering fixture; it is NOT
+the predeclared threshold of practical usefulness required for the final paper.
+The evaluator separately retains the original 250 milli-K h reference threshold.
+
+The MAC uses signed 16-bit Q4.12 inputs and weights, a 64-bit accumulator,
+arithmetic right shift by 12 and saturation to signed 16-bit output. Negative
+truncation rounds toward minus infinity. This arithmetic is different from the
+conservative bound-packing rule above. Q4.12 cannot represent arbitrary model
+inputs. Feature normalization and an explicit out-of-range rejection flag are
+required. Archived-model metrics exclude rejected rows from quantization-error
+claims and report their count. Quantization agreement does not validate a model.
+
+5. RG01 transport contract
+All multi-byte fields are little-endian. Fixed frame length is 70 bytes:
+  bytes 0-3: magic ASCII RG01
+  bytes 4-7: uint32 sequence, strictly increasing within a reset session
+  bytes 8-11: uint32 timestamp in agreed FPGA tick units
+  byte 12: health, 0 or 1
+  bytes 13-14: uint16 exposure budget, milli-K h
+  bytes 15-16: int16 positive minimum benefit, Wh
+  bytes 17-65: seven records, each int16 gain, uint16 exposure,
+               int16 temperature margin, uint8 action code
+  bytes 66-69: CRC-32 of bytes 0-65, standard reflected polynomial 0xEDB88320
+
+The receiver validates magic, CRC, increasing sequence, timestamp not in the
+future, age <= MAX_AGE_TICKS, health coding, positive minimum and action <= 7.
+It commits an entire frame atomically. Corrupt or invalid frames produce a fault
+pulse that releases the active override. A new frame start during an unfinished
+frame also raises a fault. Incomplete frames cannot keep the watchdog alive.
+CRC protects against accidental corruption, not hostile commands. The source of
+the supplied predictions and health flag remains trusted.
+
+rx_start is asserted one clock before the first rx_valid byte. The byte-stream
+interface is synchronous to clk. A future UART/SPI bridge must handle its own
+framing and clock-domain crossing. The current design has no board pinout or
+asynchronous serial transceiver. Sequence/timestamp wrap requires a reset session.
+
+6. Independent watchdog
+roomguard_fpga_top divides the FPGA clock by CLOCKS_PER_TICK. This timebase is
+independent of host packets. On reset, unhealthy input or a frame fault, action
+zero is selected. A validated healthy frame updates the action and resets age.
+After TIMEOUT_TICKS without a valid frame, the override is released.
+
+The default parameters illustrate a 50,000,000-clock tick and a three-tick
+timeout; no real clock frequency or board is implied. At a hypothetical 50 MHz
+they correspond to one-second ticks and a three-second timeout. A future host
+must refresh valid command frames at a compatible cadence, with decision expiry
+and sensor freshness enforced separately. The engineering thermal simulator's
+five-minute steps are not physical FPGA clock ticks. A valid repeated NEW
+sequence can refresh a command, so the sender must not advertise stale data as
+healthy. Link heartbeat alone does not establish fresh sensor information.
+
+7. Verified properties and their limits
+Python tests: occupancy truth never changes when sensor indications are false;
+timeouts, bad packets, invalid sensors, conservative packing and baseline-relative
+exposure accounting; five-minute baseline; BOPTEST units and explicit release.
+RTL simulation: traced and randomized candidate frames; signed/saturating MAC;
+integrated selector/watchdog; CRC, replay, timestamps, action limits and recovery.
+Formal SAT: any selected index is in range and its command is eligible; unhealthy
+or invalid minimum-benefit configuration cannot select a command; output is zero
+iff no eligible command exists. These are all-input combinational properties.
+Maximum-benefit selection and deterministic ties are checked against randomized
+Python reference vectors. Timeout/transport behaviour is simulation-tested, not
+claimed formally proved. Neither forecast accuracy nor building safety follows
+from these digital proofs.
+Yosys synthesis is generic and omits ABC technology mapping. It demonstrates
+logic elaboration/synthesis, not resource counts on a chosen FPGA, a clock-rate
+guarantee, power consumption or timing closure. The MAC and command supervisor
+are synthesized separately; there is no claim that the entire optimizer is RTL.
+
+8. Publication experiment, still to be frozen and run
+Use the existing source models and traces for development. Use fresh chronological
+test periods and additional independent building/weather conditions for control
+evaluation. Separate held-out scenarios, controller-training seeds and fault seeds.
+Primary comparison: same operating window, action capabilities, telemetry access,
+plant initialization and energy boundary for all methods. Include native control,
+fixed short/full setbacks, current feedback and a tuned conventional MPC. Report
+the effect of widening the action window as a separate experiment.
+
+Report full-day energy and recovery; true occupied absolute/additional exposure;
+breach severity; actual actuator/setpoint response and duration; fallback rate;
+occupancy prediction and native-shadow error; useful-benefit/exposure joint success.
+Keep all eligible days in denominators. Calibrate margins and thresholds on
+development data, then freeze. Include continuous multi-day tests. Do not score
+comfort using the controller's possibly incorrect occupancy predictions.
+
+Compare floating-point CPU, conservatively quantized CPU and RTL-supervised
+decisions. Add out-of-range features, sensor bias/dropout, packet corruption,
+latency, clock/reset behaviour, missed commands and unexpected arrivals. Changing
+actual occupancy must also change thermal gains in the plant; merely flipping an
+observation is only a sensor-fault experiment.
+
+For future board work: choose a device, provide constraints and I/O, measure
+decision latency/resources/power, compare against a microcontroller implementation,
+then perform real-time hardware-in-the-loop tests. Only a separately metered room
+trial can establish measured building savings. No present artifact asserts those
+later outcomes or guarantees publication.
+
+9. Primary technical references
+BOPTEST API: https://ibpsa.github.io/project1-boptest/docs-userguide/api.html
+Verilator: https://verilator.org/guide/latest/overview.html
+Yosys: https://yosyshq.readthedocs.io/projects/yosys/en/latest/getting_started/
+Occupancy-aware HVAC MPC: https://arxiv.org/abs/1403.4662
+Uncertainty-aware HVAC learning/control: https://arxiv.org/abs/2407.12195
+Independent control benchmarking: https://arxiv.org/abs/2301.13447

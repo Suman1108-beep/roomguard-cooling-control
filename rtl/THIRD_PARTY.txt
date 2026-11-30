@@ -1,0 +1,17 @@
+Original RoomGuard implementation code in this package is released under MIT.
+See LICENSE. That licence does not relicense external datasets, emulator models,
+simulation platforms, numerical libraries or hardware tools.
+
+This package includes small fitted predictor parameter sets and arithmetic test
+vectors derived from the project's archived BOPTEST simulation outputs. Raw
+building traces and third-party building-model source files are not included.
+The optional archive-fit command requires the separately held original traces.
+Consult the original project archive for provenance and source terms.
+
+BOPTEST documentation and attribution:
+https://ibpsa.github.io/project1-boptest/
+
+Dependencies/tools are not redistributed:
+NumPy, Python, Icarus Verilog, Verilator, Yosys.
+Matplotlib is optional and is used only to regenerate the architecture figure.
+Each dependency retains its own licence.

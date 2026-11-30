@@ -1,0 +1,6 @@
+{
+  "data/building/melbourne_design_days.epJSON": "39e24ec5f0d06b65c535d65b31ee81d67798794d8861f5ea91ab393ef8026972",
+  "data/weather/AUS_VIC.Melbourne.948660_IWEC.epw": "4329aef9b48dd7da2ba6f93b5882c73368d7f29022ec72f953495b95f2c221cf",
+  "data/development_v2/07/presence_pretest.csv": "6a358e0424c21b34cffad23a27e7e030b1110a7ca7535322009806ab93e8e7fb",
+  "results/forecast_v1/07/development_predictions_ns.npz": "8edd393c5390d52035c6e5918f719e2b38544fdcc031fd7777ab8246c207a781"
+}

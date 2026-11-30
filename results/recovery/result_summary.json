@@ -1,0 +1,17 @@
+{
+  "scope": "Later same-plant development period, 8 event dates, 85 occupied-room episodes; no final-test use",
+  "promising_case": "recovery_predictive_b1_w6",
+  "comparator": "predictive_scenario_b1_w6",
+  "event_reduction_gain_kwh": 0.8388896830165997,
+  "electricity_saving_percentage_point_change": 0.14093050720470135,
+  "maximum_episode_exposure_change_Kh": -0.051588835744833667,
+  "breaches_0_25_Kh": [
+    0,
+    0
+  ],
+  "qualification": "A favorable operating point, not uniform dominance: original episode-budget weight 6 saves more full-period electricity at lower event reduction.",
+  "error_envelope_branch": "All four tested configurations fail the predeclared joint-improvement criterion.",
+  "completed_cases": 13,
+  "failed_executions": 0,
+  "protocol_tests_passed": 11
+}

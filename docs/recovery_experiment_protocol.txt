@@ -1,0 +1,72 @@
+Recovery-aware exposure control: prospective development experiment
+Protocol fixed before launching the February comparison, 30 November 2026.
+
+Research question
+Can planning a feedback recovery trajectory and screening immediate unexpected
+occupancy improve the delivered demand-response/exposure trade-off? This is a
+candidate mechanism, not a claim of originality or state-of-the-art performance.
+
+The experiment uses the existing learned occupancy probabilities, recorded joint
+presence sequences and five thermal bootstrap models. A candidate intervention
+lasts 15, 30 or 60 minutes, followed by feedback recovery within a three-hour
+planning horizon. The same 126 action prefixes are searched by all predictive
+controllers. Only the first 15 minutes are applied before replanning.
+
+Recovery uses 23.3 C when predicted air exceeds 24.6 C, or the episode has used
+80% of the experimental allowance and air exceeds 24.0 C. Otherwise it uses
+native cooling (23.9 C). Inactive equipment schedules remain native. These
+thresholds are fixed design assumptions and are not derived from ASHRAE 55.
+
+Two safeguards are examined: an empirical multistep temperature-error envelope,
+and immediate persistent occupancy under each thermal model as an explicit
+stress trajectory. Stress trajectories do not enter the expected energy cost.
+The envelope is fitted to 32 non-overlapping three-hour windows from the four
+commissioning validation days with excitation seed 606. Those days were already
+used in thermal validation: they are development data, not a new holdout.
+Marginal empirical 95th percentiles are not simultaneous coverage guarantees.
+Errors may change under new feedback actions or weather. All claims remain
+empirical. When no candidate passes the risk screen, the controller minimizes
+predicted residual exposure and reports infeasibility; it does not reset history
+or call a native fallback safe.
+
+Paired experiments, all preserved
+Native and reactive controls; original scenario MPC (penalty 1); original episode
+budget MPC (0.25 Kh); recovery MPC with the same exposure penalty; recovery MPC
+with a 0.25 Kh screen. Each predictive configuration uses service weights 2 and
+6. Additional recovery cases use 0.10 and 0.50 Kh at weight 2; a 0.25 Kh case
+without the temperature-error envelope isolates its effect. Thirteen cases total.
+The new variants have five extra stress trajectories; compute overhead is reported.
+
+Dates and leakage controls
+Common native warmup: 5--12 February 2020. Intervention: 12--22 February.
+Native recovery: 22--24 February. Eight weekday 14:00--18:00 event windows.
+This later development period has not been used for previous controller tuning.
+The final occupancy test starts 24 February and remains sealed. One five-zone
+plant and one Melbourne IWEC typical year remain limitations. Replaying recorded
+presence is not field validation, person counting or personalized comfort.
+
+Decision criterion
+Primary comparison is against original scenario MPC, penalty 1, weight 2.
+A candidate is promising only if it delivers at least as much actual event
+electricity reduction with no more full-period HVAC electricity and no more
+episodes above 0.25 Kh, with at least one strict improvement. Also report the
+weight-6 comparator and the shared-recovery penalty controller. A favorable
+case is development evidence, not an unbiased final selected-model estimate.
+If no case passes, report a failed hypothesis, not a new SOTA result.
+
+Reporting
+Actual event kWh reduction, full-period HVAC electricity and gas, experimental
+TOU cost, event peak and two-hour rebound peak, absolute and native-relative
+occupied exposure, four threshold breach counts, assumed-input PMV/PPD,
+occupied setback duration, feasibility/withdrawal rate, final thermal state and
+decision latency. Plot actual service against exposure; identical objective
+weights alone do not establish matched service. Retain every case and failure.
+
+Interpretation and next gate
+The current study does not implement a binding grid-service commitment or prove
+recursive feasibility. Published discomfort-history, Kh-budget, uncertainty and
+recovery controllers remain essential comparators. Multi-building, second-year
+and sensor-error tests, plus the teacher's reporting corrections, are required
+before any generalization or journal-readiness claim. H100 model retraining is
+not needed for this mechanism test; EnergyPlus and finite-action optimization
+use the allocation CPUs. Prior H100 forecast models remain frozen.
