@@ -28,6 +28,7 @@ def execute(command, cwd, log, env=None):
         result = subprocess.run(list(map(str,command)), cwd=cwd, env=env,
                                 stdout=stream, stderr=subprocess.STDOUT)
     if result.returncode:
+        print('\n'.join(log.read_text(errors='replace').splitlines()[-60:]), file=sys.stderr)
         raise RuntimeError(f'Command failed ({result.returncode}). See {log}')
 
 
