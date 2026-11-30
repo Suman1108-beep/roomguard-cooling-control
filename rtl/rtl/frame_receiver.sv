@@ -20,7 +20,7 @@ module frame_receiver #(parameter integer MAX_AGE_TICKS = 2) (
     wire [7:0] health_byte = payload[96 +: 8];
     integer i, j;
     reg actions_in_range;
-    function [31:0] crc_next;
+    function automatic [31:0] crc_next;
         input [31:0] old_crc;
         input [7:0] byte_value;
         reg [31:0] c;
@@ -32,6 +32,8 @@ module frame_receiver #(parameter integer MAX_AGE_TICKS = 2) (
             crc_next = c;
         end
     endfunction
+    // Pure combinational CRC calculation; state is committed on the clock edge.
+    wire [31:0] updated_crc = crc_next(crc, rx_data);
     always @* begin
         actions_in_range = 1;
         for(j=0;j<7;j=j+1)
@@ -53,7 +55,7 @@ module frame_receiver #(parameter integer MAX_AGE_TICKS = 2) (
             end else if(rx_valid && collecting) begin
                 if(count < 66) begin
                     payload[count*8 +: 8]<=rx_data;
-                    crc<=crc_next(crc,rx_data);
+                    crc<=updated_crc;
                 end else if(count < 69) begin
                     received_crc[(count-66)*8 +: 8]<=rx_data;
                 end

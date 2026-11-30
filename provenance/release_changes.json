@@ -1,0 +1,10 @@
+[
+  {
+    "file": "rtl/rtl/frame_receiver.sv",
+    "imported_sha256": "84f5ae86f498becff39e95793b0939905fd17fd13dbe89cec972e3553fb3497b",
+    "released_sha256": "654d0b2bf1a855aad844a25112d93db6d7d3587543f1e3bb9b51d9a5b8e9563c",
+    "change": "Make CRC helper automatic and compute next CRC on a combinational wire before the sequential state update.",
+    "reason": "Verilator 5.032 on GitHub Linux flags blocking local assignments when the helper is called directly in a sequential process. No lint category was disabled.",
+    "validation": "Fresh RTL suite passed locally; all recorded action, accepted-frame and link-fault waveform transitions are identical to the pre-change run."
+  }
+]
